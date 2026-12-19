@@ -1,0 +1,36 @@
+# Roadmap
+
+Estados: hecho, en curso, pendiente.
+
+## 1. Entrenamiento: motor y coach — hecho
+- Biblioteca de ejercicios con alternativas por equipo disponible.
+- Armado de sesión según tiempo, con series reducidas y superseries cuando falta tiempo.
+- "Me quedan X min": replanifica a mitad de sesión.
+- Registro de series, cronómetro de descanso, sugerencia de carga e historial.
+- Encuesta inicial y recomendación diaria (día, sesiones de la semana, descanso por músculo).
+- Coach: ritmo real, músculos flojos, estancamiento, racha y semana liviana.
+
+## 2. App instalable y sin conexión — pendiente
+- Publicar en GitHub Pages (decidir si el repo pasa a público).
+- `manifest.json`, íconos y service worker que guarde la app y las tipografías.
+- Instalación en Android desde Chrome.
+- Migrar los datos del artifact de claude.ai con el respaldo JSON.
+
+## 3. Videos de los ejercicios — pendiente
+- Hoy el botón abre una búsqueda en YouTube.
+- Curar un video corto por ejercicio (unos 70) e incrustarlo.
+- Los videos requieren conexión.
+
+## 4. Comidas — pendiente
+- Objetivo de calorías y proteína según objetivo y peso.
+- Comidas frecuentes de un toque.
+- Código de barras con Open Food Facts.
+- Más carbohidratos los días de entrenamiento.
+
+## 5. Respaldo y sincronización — pendiente
+- Apps Script que sincronice con Google Sheets.
+- Gráficos de progreso.
+
+## 6. IA — pendiente
+- Apps Script como proxy hacia la API de Claude, con la clave guardada ahí.
+- Estimar comidas por foto, conversar con el coach y resumir la semana.
