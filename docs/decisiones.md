@@ -12,10 +12,10 @@ Cada entrada dice qué se decidió, por qué y qué se descartó.
 **Por qué:** es un uso personal, funciona sin conexión y no requiere cuentas ni servidor.
 **Consecuencia:** el navegador guarda los datos por sitio. Cambiar de dirección o de dispositivo exige exportar y restaurar el respaldo.
 
-## 3. Un solo `index.html`, sin build
-**Decisión:** HTML, CSS y JS en un archivo, sin librerías.
-**Por qué:** se publica y se revisa fácil, y no hay dependencias que mantener.
-**A revisar:** si el archivo crece demasiado, separar en módulos.
+## 3. Sin build, y código en archivos chicos
+**Decisión:** HTML, CSS y JS planos, sin librerías ni build. Primero todo estaba en un solo `index.html` y después se separó en `estilos.css` y siete archivos de `js/` (ver `CLAUDE.md`).
+**Por qué:** se publica y se revisa fácil y no hay dependencias. Al separar, un cambio toca un solo archivo de unos 2 a 21 KB en lugar de uno de 63 KB, lo que reduce el costo de leerlo y editarlo en cada sesión.
+**Cómo:** scripts clásicos que comparten el ámbito global, cargados en orden. Se verificó que las 11 pantallas generan el mismo HTML que antes de separar.
 
 ## 4. Rutinas por patrón de movimiento
 **Decisión:** las plantillas definen espacios por patrón (empuje, tirón, sentadilla, etc.) y el motor elige el ejercicio.
