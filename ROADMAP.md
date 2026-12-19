@@ -60,5 +60,5 @@ Decisiones 15 y 16 en `docs/decisiones.md`. Un pull request chico por tema:
 2. Hecho: botones secundarios a 44 px y barra inferior y foco en pantallas anchas.
 3. Hecho: peso inicial sugerido en la primera serie; sesión con menos botones (decisión 19).
 4. Hecho: editar el perfil sin rehacer la encuesta; Mi gym con equipamiento primero (decisión 20).
-5. Primera semana más suave; estados vacíos más chicos (Historial); Mi plan y Mi gym con roles claros.
+5. Hecho: primera semana más suave, Historial vacío más chico y Mi plan con el "por qué" plegado (decisión 21).
 6. Motivo para volver: aviso de récord personal y progreso por serie, no solo por sesión.
