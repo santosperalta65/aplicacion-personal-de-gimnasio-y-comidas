@@ -41,6 +41,6 @@ Decisiones en `docs/decisiones.md` (11 a 14). Se implementa en pull requests chi
 - Hecho (en revisión): ícono de Horni en `icons/` (192, 512, maskable y apple-touch).
 - Hecho (en revisión): Horni en Hoy, con cuatro poses según el estado del día (imágenes WebP en `img/`).
 - Hecho (en revisión): sesión en curso, una serie a la vez, con la lista completa como alternativa (se elige en Mi gym).
-- Pendiente: bienvenida de 4 pantallas antes de la encuesta.
+- Hecho (en revisión): bienvenida de 4 pantallas saltables antes de la encuesta, con "Ya tengo un respaldo".
 - Pendiente: rangos y progreso (6 etapas) y Horni en Comidas.
 - Pendiente: probar la paleta con luz fuerte de gimnasio y ajustar contraste si hace falta.

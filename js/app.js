@@ -38,6 +38,10 @@ document.addEventListener('click',e=>{
   const it=uid&&S.session?S.session.items.find(i=>i.uid===uid):null;
   switch(act){
     case 'tab':tab=b.dataset.v;sheet=null;render();window.scrollTo(0,0);break;
+    case 'w-next':welcome.i++;render();window.scrollTo(0,0);break;
+    case 'w-back':welcome.i--;render();window.scrollTo(0,0);break;
+    case 'w-skip':S.pref.welcomed=true;save();welcome=null;render();window.scrollTo(0,0);break;
+    case 'w-restore':welcome.restore=!welcome.restore;render();break;
     case 'ob-single':{const k=b.dataset.k;ob.ans[k]=b.dataset.v;if(k==='goal'&&ob.ans.cardio===null)ob.ans.cardio=(b.dataset.v==='grasa'||b.dataset.v==='recomp'||b.dataset.v==='salud')?'si':'no';render();break}
     case 'ob-multi':{const a=ob.ans[b.dataset.k],v=b.dataset.v,st=OB[ob.step],i=a.indexOf(v);if(i>=0)a.splice(i,1);else if(a.length<st.max)a.push(v);else{a.shift();a.push(v)}render();break}
     case 'ob-num':{const k=b.dataset.k,v=Number(b.dataset.v);ob.ans[k]=v;if(k==='ideal'&&ob.ans.min>v)ob.ans.min=v;render();break}
@@ -103,7 +107,7 @@ document.addEventListener('click',e=>{
       try{navigator.clipboard.writeText(ta.value).then(()=>toast('Respaldo copiado')).catch(()=>toast('Copialo a mano desde el cuadro'))}catch(err){toast('Copialo a mano desde el cuadro')}
       break}
     case 'restoredata':{
-      try{const o=JSON.parse($('#bk').value);if(!o||!o.profiles)throw new Error('x');S=Object.assign(defaults(),o);save();selDay=null;ob=S.goals?null:newOb();render();toast('Datos restaurados')}
+      try{const o=JSON.parse($('#bk').value);if(!o||!o.profiles)throw new Error('x');S=Object.assign(defaults(),o);save();selDay=null;welcome=null;ob=S.goals?null:newOb();render();toast('Datos restaurados')}
       catch(err){toast('El texto no es un respaldo válido')}
       break}
   }

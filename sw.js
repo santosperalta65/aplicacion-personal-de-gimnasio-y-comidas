@@ -1,6 +1,6 @@
 /* Service worker de Rutina adaptable.
    Subir VERSION cada vez que cambie index.html, el manifest o los íconos. */
-const VERSION = 'v6';
+const VERSION = 'v7';
 const APP_CACHE = 'app-' + VERSION;
 const FONT_CACHE = 'fonts-v1';
 const APP_FILES = [
@@ -22,7 +22,14 @@ const APP_FILES = [
   './img/horni-listo.webp',
   './img/horni-ladrillo.webp',
   './img/horni-descanso.webp',
-  './img/horni-festejo.webp'
+  './img/horni-festejo.webp',
+  './img/horni-flex.webp',
+  './img/rango-huevo.webp',
+  './img/rango-pichon.webp',
+  './img/rango-volanton.webp',
+  './img/rango-hornero.webp',
+  './img/rango-fornido.webp',
+  './img/rango-maestro.webp'
 ];
 
 self.addEventListener('install', event => {

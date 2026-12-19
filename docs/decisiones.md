@@ -67,4 +67,4 @@ Cada entrada dice qué se decidió, por qué y qué se descartó.
 
 ## 14. Bienvenida antes de la encuesta
 **Decisión:** antes de la encuesta, cuatro pantallas saltables: presentación de Horni, qué entrenar, registrar series y rangos. Incluye "Ya tengo un respaldo" para restaurar datos.
-**Estado:** decidido, todavía sin implementar.
+**Estado:** implementado. Se muestra una sola vez (`S.pref.welcomed`) y solo si todavía no hay encuesta cargada. Quien restaura un respaldo la salta.
