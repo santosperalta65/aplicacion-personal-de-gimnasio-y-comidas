@@ -63,7 +63,7 @@ Cada entrada dice qué se decidió, por qué y qué se descartó.
 ## 13. Sesión en curso: una serie a la vez
 **Decisión:** la pantalla de sesión muestra una serie a la vez, con peso y repeticiones grandes y un botón principal abajo. El descanso ocurre en la misma pantalla. Se suma "Ver sesión completa" (lista de series) y una opción en Mi gym para elegir entre las dos vistas.
 **Por qué:** se usa con una mano en el gym. La lista de series es más rápida para quien conoce su rutina, por eso queda como alternativa.
-**Estado:** decidido, todavía sin implementar.
+**Estado:** implementado. La vista por defecto es una serie a la vez. El descanso sigue siendo la barra de abajo con cuenta regresiva, no una pantalla completa (queda como mejora). Las superseries alternan entre los dos ejercicios.
 
 ## 14. Bienvenida antes de la encuesta
 **Decisión:** antes de la encuesta, cuatro pantallas saltables: presentación de Horni, qué entrenar, registrar series y rangos. Incluye "Ya tengo un respaldo" para restaurar datos.

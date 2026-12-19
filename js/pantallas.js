@@ -127,14 +127,60 @@ function itemHTML(it,n){
   </article>`;
 }
 
+/* Vista de sesión: "foco" (una serie a la vez, por defecto) o "lista" (todo el ejercicio a la vista). Se elige en Mi gym. */
+const svMode=()=>S.pref.sv==='lista'?'lista':'foco';
+function focusPick(s){
+  const open=s.items.filter(i=>i.done.some(d=>!d.ok));
+  if(!open.length)return null;
+  let cur=open[0];
+  const partner=cur.pairId&&s.items.find(x=>x.uid===cur.pairId);
+  if(partner&&partner.done.some(d=>!d.ok)){
+    const nd=x=>x.done.filter(d=>d.ok).length;
+    if(nd(partner)<nd(cur))cur=partner; /* superserie: alterna */
+  }
+  return cur;
+}
+function viewFocus(){
+  const s=S.session,it=focusPick(s);
+  const total=s.items.filter(i=>i.exId!=='cardio').length;
+  const dn=s.items.filter(i=>i.exId!=='cardio'&&i.done.every(d=>d.ok)).length;
+  const head=`<div class="hdr"><p class="sub" style="margin:0">Ejercicio ${Math.min(dn+1,total)} de ${total} · plan ≈ ${s.planMin} min</p><div class="big" id="elapsed" style="font-size:30px">0:00</div></div>`;
+  const foot=`<div class="acts" style="margin-top:14px"><button class="btn small" data-act="sv" data-v="lista">Ver sesión completa</button><button class="btn small" data-act="timeopen">Me quedan menos minutos</button></div>`;
+  if(!it)return `<div class="fwrap">${head}<div class="card" style="margin-top:12px;overflow:hidden">${horniImg('festejo')}<h1>¡Terminaste!</h1><p>Guardá la sesión para sumar tu ladrillo.</p></div><div class="stack" style="margin-top:16px"><button class="btn primary block big" data-act="finish">Terminar y guardar</button></div>${foot}</div>`;
+  if(it.exId==='cardio')return `<div class="fwrap">${head}<article class="ex" data-uid="${it.uid}" style="margin-top:12px"><h1>Cardio suave</h1><p class="meta">${it.min} min · cinta inclinada, bici o elíptico · ritmo en que podés hablar</p><button class="btn primary block big" data-act="cardio">Listo, cardio hecho</button></article>${foot}</div>`;
+  const ex=EXMAP[it.exId],i=it.done.findIndex(d=>!d.ok),d=it.done[i];
+  const lastOk=it.done.map(x=>x.ok).lastIndexOf(true);
+  const partner=it.pairId&&s.items.find(x=>x.uid===it.pairId);
+  const sup=partner?`<span class="tag">Superserie con ${esc(EXMAP[partner.exId].name)}</span>`:'';
+  const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(ex.name+' cómo hacer técnica');
+  const dots=it.done.map((x,k)=>`<i class="${x.ok?'ok':k===i?'cur':''}"></i>`).join('');
+  const stp=(f,label,val,ph)=>`<div class="fstep"><label for="f-${f}">${label}</label><div class="fctl"><button class="sb" data-act="step" data-f="${f}" data-d="-1" data-i="${i}" aria-label="Bajar ${label}">−</button><input id="f-${f}" type="text" inputmode="${f==='w'?'decimal':'numeric'}" data-f="${f}" data-i="${i}" value="${esc(val)}" placeholder="${ph}" aria-label="${label}"><button class="sb" data-act="step" data-f="${f}" data-d="1" data-i="${i}" aria-label="Subir ${label}">+</button></div></div>`;
+  return `<div class="fwrap">${head}
+  <article class="ex focus" data-uid="${it.uid}" style="margin-top:12px">
+    <div><h1 style="font-size:28px">${esc(ex.name)}</h1><p class="meta">${ex.muscle} · serie ${i+1} de ${it.done.length} · descanso ${mmss(restS(ex))}</p>${sup}</div>
+    <div class="fdots" aria-hidden="true">${dots}</div>
+    <p class="hint">${esc(hint(it.exId))}</p>
+    ${stp('w','Peso (kg)',d.w,'kg')}
+    ${stp('r',ex.unit?'Segundos':'Repeticiones',d.r,ex.unit?'seg':'reps')}
+    <button class="btn primary block big" data-act="tick" data-i="${i}">Listo, serie hecha</button>
+    <div class="acts">
+      <a class="btn small" href="${yt}" target="_blank" rel="noopener">▶ Ver video</a>
+      ${dn===0&&it.done.every(x=>!x.ok)?'<button class="btn small" data-act="swap">Cambiar / no hay máquina</button>':''}
+      <button class="btn small" data-act="addset">+ Serie</button>
+      ${lastOk>=0?`<button class="btn small" data-act="tick" data-i="${lastOk}">Deshacer serie ${lastOk+1}</button>`:''}
+    </div>
+  </article>${foot}</div>`;
+}
+
 function viewSession(){
+  if(svMode()==='foco')return viewFocus();
   const s=S.session;
   const total=s.items.filter(i=>i.exId!=='cardio').length;
   const done=s.items.filter(i=>i.exId!=='cardio'&&i.done.every(d=>d.ok)).length;
   const sk=s.skipped.length?`<h2>Fuera de esta sesión</h2><div class="stack">${s.skipped.map(i=>`<div class="card" data-uid="${i.uid}"><div class="hdr" style="align-items:center"><span style="font-weight:600">${esc(EXMAP[i.exId].name)}</span><button class="btn small" data-act="restore">Volver a agregar</button></div></div>`).join('')}</div>`:'';
   return `
   <div class="hdr"><div><h1>${esc(s.name)}</h1><p class="sub">Ejercicio ${Math.min(done+1,total)} de ${total} · plan ≈ ${s.planMin} min</p></div><div class="big" id="elapsed">0:00</div></div>
-  <div class="acts" style="margin:10px 0 14px"><button class="btn small primary" data-act="timeopen">Me quedan menos minutos</button></div>
+  <div class="acts" style="margin:10px 0 14px"><button class="btn small primary" data-act="timeopen">Me quedan menos minutos</button><button class="btn small" data-act="sv" data-v="foco">Una serie a la vez</button></div>
   <div class="stack">${s.items.map((it,i)=>itemHTML(it,i+1)).join('')}</div>
   ${sk}
   <div class="stack" style="margin-top:20px"><button class="btn primary block" data-act="finish">Terminar y guardar</button><button class="btn block danger" data-act="discardopen">Descartar sesión</button></div>`;
@@ -199,6 +245,9 @@ function viewGym(){
     <input type="text" id="profName" value="${esc(p.name)}" aria-label="Nombre del gimnasio">
     <div class="row2"><button class="btn small" data-act="newprof">Nuevo gym (copia este)</button>${S.profiles.length>1?'<button class="btn small danger" data-act="delprof">Borrar este gym</button>':''}</div>
   </div>
+  <h2>Vista de la sesión</h2>
+  <div class="chips">${chip('sv','','foco','Una serie a la vez',svMode()==='foco')}${chip('sv','','lista','Lista completa',svMode()==='lista')}</div>
+  <p class="muted" style="font-size:14px;margin-top:8px">Una serie a la vez es la más fácil de usar con una mano. La lista muestra todas las series del ejercicio juntas.</p>
   <h2>Equipamiento</h2>
   <div class="card"><div class="eqs">${EQUIP.map(([k,l])=>`<label class="eq" for="eq-${k}"><input type="checkbox" id="eq-${k}" data-eq="${k}" ${p.equip[k]!==false?'checked':''}><span>${l}</span></label>`).join('')}</div><p class="muted" style="font-size:13px;margin-top:6px">Peso corporal siempre disponible.</p></div>
   <h2>Respaldo</h2>

@@ -61,6 +61,12 @@ document.addEventListener('click',e=>{
         startRest(it.pairId&&!it.second?20:restS(EXMAP[it.exId]));
       }
       save();render();break}
+    case 'sv':S.pref.sv=b.dataset.v;save();render();window.scrollTo(0,0);break;
+    case 'step':{
+      const dd=it.done[Number(b.dataset.i)],f=b.dataset.f,ex=EXMAP[it.exId];
+      const st=f==='w'?(ex.kind==='c'?2.5:1):(ex.unit?5:1);
+      dd[f]=String(Math.max(0,Math.round((num(dd[f])+Number(b.dataset.d)*st)*100)/100)).replace('.',',');
+      save();render();break}
     case 'addset':{const s=sug(it.exId,it.done.length);const last=it.done[it.done.length-1];it.sets++;it.done.push({w:last?last.w:s.w,r:last?last.r:s.r,ok:false});save();render();break}
     case 'cardio':it.done[0].ok=!it.done[0].ok;save();render();break;
     case 'swap':sheet={type:'swap',uid};render();break;
