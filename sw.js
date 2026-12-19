@@ -1,6 +1,6 @@
 /* Service worker de Rutina adaptable.
    Subir VERSION cada vez que cambie index.html, el manifest o los íconos. */
-const VERSION = 'v4';
+const VERSION = 'v5';
 const APP_CACHE = 'app-' + VERSION;
 const FONT_CACHE = 'fonts-v1';
 const APP_FILES = [
@@ -18,7 +18,11 @@ const APP_FILES = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './img/horni-listo.webp',
+  './img/horni-ladrillo.webp',
+  './img/horni-descanso.webp',
+  './img/horni-festejo.webp'
 ];
 
 self.addEventListener('install', event => {

@@ -39,7 +39,7 @@ Estados: hecho, en curso, pendiente.
 Decisiones en `docs/decisiones.md` (11 a 14). Se implementa en pull requests chicos, uno por tema:
 - En curso: colores "Amanecer" y tipografía Baloo 2 + Nunito, en claro y oscuro.
 - Hecho (en revisión): ícono de Horni en `icons/` (192, 512, maskable y apple-touch).
-- Pendiente: Horni en Hoy (optimizar imágenes a WebP y sumarlas a `APP_FILES`).
+- Hecho (en revisión): Horni en Hoy, con cuatro poses según el estado del día (imágenes WebP en `img/`).
 - Pendiente: pantalla de sesión en curso, una serie a la vez.
 - Pendiente: bienvenida de 4 pantallas antes de la encuesta.
 - Pendiente: rangos y progreso (6 etapas) y Horni en Comidas.

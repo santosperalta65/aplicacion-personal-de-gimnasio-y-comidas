@@ -104,6 +104,8 @@ details summary{cursor:pointer;font-weight:600;display:flex;justify-content:spac
 .dot.today{border:2.5px solid var(--accent)}
 .dot.off{opacity:.4}
 .reco{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:16px}
+.reco::after{content:"";display:block;clear:both}
+.horni{float:right;width:84px;height:auto;margin:-6px -4px 4px 10px;shape-margin:6px}
 .reco.good{border-left-color:var(--good)}
 .reco.warn{border-left-color:var(--warn)}
 .reco h1{font-size:34px;margin-bottom:8px}

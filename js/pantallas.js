@@ -56,6 +56,11 @@ function weekStrip(c){
   }).join('')}</div>`;
 }
 
+/* Horni: el coach adulto. La pose cambia con el estado del día. Es decorativo (alt vacío). */
+const HORNI={listo:[176,193],ladrillo:[176,163],descanso:[176,172],festejo:[176,147]};
+const HORNI_POSE={go:'listo',must:'ladrillo',rest:'descanso',done:'festejo',weekdone:'festejo'};
+const horniImg=pose=>{const d=HORNI[pose]||HORNI.listo;return `<img class="horni" src="img/horni-${HORNI[pose]?pose:'listo'}.webp" width="${d[0]}" height="${d[1]}" alt="" decoding="async">`};
+
 function viewHoy(){
   if(S.session)return viewSession();
   const R=recommend(),c=R.c,G=S.goals,T=todayCfg(),st=R.state;
@@ -66,7 +71,7 @@ function viewHoy(){
   if(st==='must')lead=`<p style="font-weight:600">${esc(R.best.d.n)}</p>`;
   if(st==='done')lead='<p>Buen trabajo. Descansá y comé bien.</p>';
   if(st==='weekdone')lead=`<p>Hiciste ${c.week.length} sesiones y tu ideal era ${G.ideal}. Si te quedan ganas, caminá o hacé cardio suave.</p>`;
-  const reco=`<div class="reco ${cls}"><h1>${titles[st]}</h1>${lead}<ul class="why">${R.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${showB?'':'<div style="margin-top:14px"><button class="btn small" data-act="force">Entrenar igual</button></div>'}</div>`;
+  const reco=`<div class="reco ${cls}">${horniImg(HORNI_POSE[st])}<h1>${titles[st]}</h1>${lead}<ul class="why">${R.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${showB?'':'<div style="margin-top:14px"><button class="btn small" data-act="force">Entrenar igual</button></div>'}</div>`;
   let builder='';
   if(showB){
     const pl=makePlan(),split=SPLITS[G.ideal];
