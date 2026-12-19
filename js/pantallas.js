@@ -238,16 +238,9 @@ function viewPlan(){
   const G=S.goals,c=ctx(),split=SPLITS[G.ideal];
   return `<h1>Mi plan</h1><p class="sub">Armado con tu encuesta. Se ajusta solo según lo que hacés.</p>
   <h2>Esta semana</h2><div class="card">${weekStrip(c)}<p class="muted" style="font-size:14px;margin-top:10px">${c.week.length} de ${G.ideal} sesiones · mínimo ${G.min} · racha ${streakWeeks(c)} semanas</p></div>
-  <h2>Tu perfil</h2>
+  <h2>Tu perfil <span style="text-transform:none;letter-spacing:0;font-weight:600">· tocá para cambiar</span></h2>
   <div class="card">
-    <div class="kv"><span>Objetivo</span><span>${GOAL_L[G.goal]}</span></div>
-    <div class="kv"><span>Nivel</span><span>${EXP_L[G.exp]}</span></div>
-    <div class="kv"><span>Frecuencia</span><span>${G.ideal} ideal · ${G.min} mínimo</span></div>
-    <div class="kv"><span>Días habituales</span><span>${G.avail.map(i=>cap(DOWN[i].slice(0,3))).join(', ')}</span></div>
-    <div class="kv"><span>Tiempo típico</span><span>${G.time} min</span></div>
-    <div class="kv"><span>Prioridad</span><span>${G.focus.length?G.focus.join(', '):'Pareja'}</span></div>
-    <div class="kv"><span>Molestias</span><span>${G.pains.length?G.pains.join(', '):'Ninguna'}</span></div>
-    <div class="kv"><span>Cardio final</span><span>${G.cardio?'Sí, si sobra tiempo':'No'}</span></div>
+    ${[['goal','Objetivo',GOAL_L[G.goal]],['exp','Nivel',EXP_L[G.exp]],['freq','Frecuencia',G.ideal+' ideal · '+G.min+' mínimo'],['avail','Días habituales',G.avail.map(i=>cap(DOWN[i].slice(0,3))).join(', ')],['time','Tiempo típico',G.time+' min'],['focus','Prioridad',G.focus.length?G.focus.join(', '):'Pareja'],['pains','Molestias',G.pains.length?G.pains.join(', '):'Ninguna'],['cardio','Cardio final',G.cardio?'Sí, si sobra tiempo':'No']].map(([id,l,v])=>`<button class="kv kvb" data-act="ge-open" data-id="${id}"><span>${l}</span><span>${esc(v)} ›</span></button>`).join('')}
   </div>
   <h2>Tu rutina</h2>
   <div class="card">${split.map((d,i)=>`<div class="plan-row"><span class="t">${esc(d.n)}</span><span class="s">${dayMuscles(d).join(', ')}</span></div>`).join('')}<p class="muted" style="font-size:13px;margin-top:8px">No hay orden fijo: cada día el coach elige cuál toca.</p></div>
@@ -286,23 +279,23 @@ function viewHist(){
 }
 
 function viewGym(){
-  const p=prof();
-  return `<h1>Mi gym</h1><p class="sub">Tildá lo que hay. La app solo te propone ejercicios que podés hacer.</p>
-  <h2>Gimnasio</h2>
-  <div class="stack">
-    <select id="profSel" aria-label="Gimnasio activo">${S.profiles.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
-    <input type="text" id="profName" value="${esc(p.name)}" aria-label="Nombre del gimnasio">
-    <div class="row2"><button class="btn small" data-act="newprof">Nuevo gym (copia este)</button>${S.profiles.length>1?'<button class="btn small danger" data-act="delprof">Borrar este gym</button>':''}</div>
-  </div>
-  <h2>Vista de la sesión</h2>
-  <div class="chips">${chip('sv','','foco','Una serie a la vez',svMode()==='foco')}${chip('sv','','lista','Lista completa',svMode()==='lista')}</div>
-  <p class="muted" style="font-size:14px;margin-top:8px">Una serie a la vez es la más fácil de usar con una mano. La lista muestra todas las series del ejercicio juntas.</p>
+  const p=prof(),multi=S.profiles.length>1,open=multi||hoyOpen.gyms;
+  return `<h1>Mi gym</h1><p class="sub">Tildá lo que hay y solo te propongo lo que podés hacer.</p>
   <h2>Equipamiento</h2>
   <div class="card"><div class="eqs">${EQUIP.map(([k,l])=>`<label class="eq" for="eq-${k}"><input type="checkbox" id="eq-${k}" data-eq="${k}" ${p.equip[k]!==false?'checked':''}><span>${l}</span></label>`).join('')}</div><p class="muted" style="font-size:13px;margin-top:6px">Peso corporal siempre disponible.</p></div>
+  <h2>Vista de la sesión</h2>
+  <div class="chips">${chip('sv','','foco','Una serie a la vez',svMode()==='foco')}${chip('sv','','lista','Lista completa',svMode()==='lista')}</div>
+  <h2>Gimnasios</h2>
+  ${multi?'':`<button class="tog" data-act="tog" data-v="gyms" aria-expanded="${!!hoyOpen.gyms}">Tengo más de un gym</button>`}
+  ${open?`<div class="stack">
+    <select id="profSel" aria-label="Gimnasio activo">${S.profiles.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
+    <input type="text" id="profName" value="${esc(p.name)}" aria-label="Nombre del gimnasio">
+    <div class="row2"><button class="btn small" data-act="newprof">Nuevo gym (copia este)</button>${multi?'<button class="btn small danger" data-act="delprof">Borrar este gym</button>':''}</div>
+  </div>`:''}
   <h2>Respaldo</h2>
-  <div class="card stack"><p class="muted" style="font-size:14px">Tus datos se guardan solo en este navegador. Generá un respaldo y guardalo en tus notas.</p>
+  <div class="card stack"><p class="muted" style="font-size:14px">Tus datos viven solo en este navegador. Guardá un respaldo en tus notas.</p>
   <textarea id="bk" aria-label="Respaldo de datos" spellcheck="false"></textarea>
-  <div class="row2"><button class="btn small" data-act="backup">Generar y copiar</button><button class="btn small" data-act="restoredata">Restaurar desde el cuadro</button></div></div>`;
+  <div class="row2"><button class="btn small" data-act="backup">Generar y copiar</button><button class="btn small" data-act="restoredata">Restaurar</button></div></div>`;
 }
 
 function render(){
@@ -323,6 +316,15 @@ function renderSheet(){
     ${ex.needs.length?`<h2>¿Falta algo en este gym?</h2><div class="stack">${ex.needs.map(k=>`<button class="btn" data-act="missing" data-k="${k}">No hay: ${esc(EQL[k])}</button>`).join('')}</div>`:''}
     <h2>Alternativas</h2><div class="stack">${al.map(e=>`<button class="alt" data-act="pickalt" data-id="${e.id}"><span>${esc(e.name)}<small>${e.needs.map(k=>EQL[k]).join(' + ')||'Sin equipo'}</small></span><span class="muted">${e.muscle}</span></button>`).join('')||'<p class="muted">No encontré alternativas con el equipo tildado.</p>'}</div>
     <div style="margin-top:14px"><button class="btn block" data-act="closesheet">Cerrar</button></div>`;
+  }else if(sheet.type==='edit'){
+    const st=OB.find(o=>o.id===sheet.id),G=S.goals;
+    let body='';
+    if(st.type==='single'){const cur=st.id==='cardio'?(G.cardio?'si':'no'):G[st.id];body=`<div class="stack">${st.opts.map(([v,l,d])=>`<button class="opt" data-act="ge-single" data-k="${st.id}" data-v="${v}" aria-pressed="${cur===v}"><b>${l}</b>${d?`<span>${d}</span>`:''}</button>`).join('')}</div>`}
+    else if(st.type==='multi')body=`<div class="chips">${st.opts.map(([v,l])=>`<button class="chip" data-act="ge-multi" data-k="${st.id}" data-v="${v}" aria-pressed="${G[st.id].includes(v)}">${l}</button>`).join('')}</div>`;
+    else if(st.type==='freq')body=`<h2>Ideal por semana</h2><div class="chips">${[2,3,4,5,6].map(x=>`<button class="chip" data-act="ge-num" data-k="ideal" data-v="${x}" aria-pressed="${G.ideal===x}">${x}</button>`).join('')}</div><h2>Mínimo aceptable</h2><div class="chips">${Array.from({length:G.ideal},(_,i)=>i+1).map(x=>`<button class="chip" data-act="ge-num" data-k="min" data-v="${x}" aria-pressed="${G.min===x}">${x}</button>`).join('')}</div>`;
+    else if(st.type==='avail')body=`<div class="chips">${DOWN.map((d,i)=>`<button class="chip" data-act="ge-day" data-v="${i}" aria-pressed="${G.avail.includes(i)}" style="min-width:52px">${cap(d.slice(0,3))}</button>`).join('')}</div><p class="muted" style="margin-top:10px;font-size:14px">Mínimo ${G.min} días.</p>`;
+    else if(st.type==='time')body=`<div class="chips">${[30,45,60,75,90].map(x=>`<button class="chip" data-act="ge-num" data-k="time" data-v="${x}" aria-pressed="${G.time===x}">${x} min</button>`).join('')}</div>`;
+    h=`<h1>${st.q}</h1><div style="margin:14px 0">${body}</div><button class="btn primary block" data-act="closesheet">Listo</button>`;
   }else if(sheet.type==='time'){
     h=`<h1>¿Cuánto te queda?</h1><p class="sub">Dejo lo más importante y descarto el resto.</p><div class="chips" style="margin:14px 0">${[10,15,20,30,40,50].map(m=>`<button class="chip" data-act="replan" data-v="${m}">${m} min</button>`).join('')}</div><button class="btn block" data-act="closesheet">Cerrar</button>`;
   }else if(sheet.type==='rankup'){

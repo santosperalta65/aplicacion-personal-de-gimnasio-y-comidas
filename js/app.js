@@ -56,6 +56,11 @@ document.addEventListener('click',e=>{
     case 'today':{const T=todayCfg();T[b.dataset.k]=b.dataset.k==='time'?Number(b.dataset.v):b.dataset.v;save();render();break}
     case 'tog':hoyOpen[b.dataset.v]=!hoyOpen[b.dataset.v];render();break;
     case 'usew':{it.done[Number(b.dataset.i)].w=String(b.dataset.v);save();render();break}
+    case 'ge-open':sheet={type:'edit',id:b.dataset.id};render();break;
+    case 'ge-single':{const k=b.dataset.k,v=b.dataset.v;if(k==='cardio')S.goals.cardio=v==='si';else S.goals[k]=v;geDone();break}
+    case 'ge-multi':{const k=b.dataset.k,a=S.goals[k],v=b.dataset.v,st=OB.find(o=>o.id===k),i=a.indexOf(v);if(i>=0)a.splice(i,1);else if(a.length<st.max)a.push(v);else{a.shift();a.push(v)}geDone();break}
+    case 'ge-num':{const k=b.dataset.k,v=Number(b.dataset.v),G=S.goals;G[k]=v;if(k==='ideal'){if(G.min>v)G.min=v;S.rotation=0;selDay=null}if(k==='time')S.today=null;if(k==='min'&&G.avail.length<v)toast('Marcá al menos '+v+' días habituales');geDone();break}
+    case 'ge-day':{const a=S.goals.avail,v=Number(b.dataset.v),i=a.indexOf(v);if(i>=0){if(a.length<=S.goals.min){toast('Necesitás al menos '+S.goals.min+' días');break}a.splice(i,1)}else a.push(v);a.sort((x,y)=>x-y);geDone();break}
     case 'force':force=true;render();break;
     case 'ins':{
       const [k,v]=b.dataset.v.split(':');
@@ -118,6 +123,8 @@ document.addEventListener('click',e=>{
       break}
   }
 });
+/* Cambio de un dato del perfil desde Mi plan: guarda y se vuelve a dibujar con la hoja abierta. */
+function geDone(){save();render()}
 document.addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset&&t.dataset.f&&S.session){
