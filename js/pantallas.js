@@ -67,7 +67,7 @@ function viewOb(){
 function finishOb(){
   const a=ob.ans;
   S.goals={goal:a.goal,exp:a.exp,ideal:a.ideal,min:Math.min(a.min,a.ideal),avail:[...a.avail].sort((x,y)=>x-y),time:a.time,focus:a.focus,pains:a.pains,cardio:a.cardio==='si'};
-  S.today=null;S.rotation=0;S.planAt=Date.now();selDay=null;ob=null;tab='plan';save();render();window.scrollTo(0,0);
+  S.today=null;S.rotation=0;S.planAt=Date.now();selDay=null;ob=null;tab='hoy';save();render();window.scrollTo(0,0);
 }
 
 /* ---------- vistas ---------- */

@@ -54,3 +54,11 @@ Decisiones 15 y 16 en `docs/decisiones.md`. Un pull request chico por tema:
 - Pendiente: rutina propia (días con ejercicios fijos) con pegar texto o editor a mano. La foto con IA queda en pausa.
 - Ideas: pared de ladrillos por series, aviso de récord personal, descanso a pantalla completa, gráfico de progreso.
 - Pendiente: verificar el nombre en Play Store y en el INPI.
+
+### Revisión de UX (19/12): pendientes por orden
+1. Hecho: tras la encuesta se abre Hoy.
+2. Botones secundarios a 44 px y barra inferior y foco en pantallas anchas.
+3. Peso inicial sugerido en la primera serie; sesión con menos botones.
+4. Editar el perfil sin rehacer toda la encuesta; Mi gym con equipamiento y respaldo primero.
+5. Primera semana más suave; estados vacíos más chicos (Historial); Mi plan y Mi gym con roles claros.
+6. Motivo para volver: aviso de récord personal y progreso por serie, no solo por sesión.
