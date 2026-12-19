@@ -1,4 +1,4 @@
-# Rutina adaptable
+# Hornero Gym
 
 Coach de gimnasio y comidas de uso personal (un solo usuario). Se instala en el celular como PWA y funciona sin conexión.
 

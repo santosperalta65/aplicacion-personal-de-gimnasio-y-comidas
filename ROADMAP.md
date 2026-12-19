@@ -45,3 +45,11 @@ Decisiones en `docs/decisiones.md` (11 a 14). Se implementa en pull requests chi
 - Hecho: rangos y progreso (6 etapas) en Historial, y pantalla de subida de rango al guardar una sesión.
 - Pendiente: Horni en Comidas (cuando exista la pestaña, ver sección 4) y descanso a pantalla completa con Horni.
 - Pendiente: probar la paleta con luz fuerte de gimnasio y ajustar contraste si hace falta.
+
+## 8. Parte de gimnasio: más simple y propia — en curso
+Decisiones 15 y 16 en `docs/decisiones.md`. Un pull request chico por tema:
+- Hecho: nombre de la app, Hornero Gym.
+- Pendiente: Hoy con menos texto (una sola cosa por pantalla; el resto detrás de "Ajustar" y "¿Por qué?"). Después Mi plan, Historial, Mi gym y la encuesta.
+- Pendiente: rutina propia (días con ejercicios fijos) con pegar texto o editor a mano. La foto con IA queda en pausa.
+- Ideas: pared de ladrillos por series, aviso de récord personal, descanso a pantalla completa, gráfico de progreso.
+- Pendiente: verificar el nombre en Play Store y en el INPI.

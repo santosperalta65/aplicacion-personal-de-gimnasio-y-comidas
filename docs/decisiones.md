@@ -68,3 +68,12 @@ Cada entrada dice qué se decidió, por qué y qué se descartó.
 ## 14. Bienvenida antes de la encuesta
 **Decisión:** antes de la encuesta, cuatro pantallas saltables: presentación de Horni, qué entrenar, registrar series y rangos. Incluye "Ya tengo un respaldo" para restaurar datos.
 **Estado:** implementado. Se muestra una sola vez (`S.pref.welcomed`) y solo si todavía no hay encuesta cargada. Quien restaura un respaldo la salta.
+
+## 15. Nombre de la app: Hornero Gym
+**Decisión:** la app se llama **Hornero Gym** (nombre en el ícono, en el manifest y en el título). La mascota sigue siendo Horni.
+**Por qué:** "Rutina" es genérico y ya existe como app en la App Store. Santos descartó "Hornero" solo porque tenía que decir gimnasio. "Horni" como nombre de app se descartó por sonar a una palabra vulgar en inglés; como mascota queda. Otras opciones vistas: Ladrillo Gym, Serie a Serie y Fornido.
+**Consecuencias:** la clave de `localStorage` sigue siendo `rutina-adaptable.v1` para no perder datos ni el respaldo. Para ver el nombre nuevo en el ícono hay que desinstalar y volver a instalar la app en el celular. Falta verificar el nombre en Play Store y en el INPI.
+
+## 16. Foto de rutina con IA: en pausa
+**Decisión:** cargar una rutina desde una foto con IA queda afuera por ahora (Santos lo ve poco factible).
+**Alternativa prevista:** "rutina propia" (días con ejercicios fijos), con pegar texto o armarla a mano. Ver sección 8 del ROADMAP.

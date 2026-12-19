@@ -1,6 +1,6 @@
 {
-  "name": "Rutina adaptable",
-  "short_name": "Rutina",
+  "name": "Hornero Gym",
+  "short_name": "Hornero Gym",
   "description": "Coach de gimnasio que arma tu sesión según tu tiempo y tus ganas.",
   "lang": "es-AR",
   "start_url": "./",
