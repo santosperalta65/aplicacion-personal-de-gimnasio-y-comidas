@@ -176,7 +176,7 @@ function viewFocus(){
   const s=S.session,it=focusPick(s);
   const total=s.items.filter(i=>i.exId!=='cardio').length;
   const dn=s.items.filter(i=>i.exId!=='cardio'&&i.done.every(d=>d.ok)).length;
-  const head=`<div class="hdr"><p class="sub" style="margin:0">Ejercicio ${Math.min(dn+1,total)} de ${total} · plan ≈ ${s.planMin} min</p><div class="big" id="elapsed" style="font-size:30px">0:00</div></div>`;
+  const head=`<div class="hdr"><p class="sub" style="margin:0">Ejercicio ${Math.min(dn+1,total)} de ${total} · plan ≈ ${s.planMin} min</p><div class="big muted" id="elapsed" style="font-size:22px">0:00</div></div>`;
   const foot=`<div class="acts" style="margin-top:14px"><button class="btn small" data-act="sv" data-v="lista">Ver sesión completa</button><button class="btn small" data-act="timeopen">Me quedan menos minutos</button></div>`;
   if(!it)return `<div class="fwrap">${head}<div class="card" style="margin-top:12px;overflow:hidden">${horniImg('festejo')}<h1>¡Terminaste!</h1><p>Guardá la sesión para sumar tu ladrillo.</p></div><div class="stack" style="margin-top:16px"><button class="btn primary block big" data-act="finish">Terminar y guardar</button></div>${foot}</div>`;
   if(it.exId==='cardio')return `<div class="fwrap">${head}<article class="ex" data-uid="${it.uid}" style="margin-top:12px"><h1>Cardio suave</h1><p class="meta">${it.min} min · cinta inclinada, bici o elíptico · ritmo en que podés hablar</p><button class="btn primary block big" data-act="cardio">Listo, cardio hecho</button></article>${foot}</div>`;
@@ -185,6 +185,7 @@ function viewFocus(){
   const partner=it.pairId&&s.items.find(x=>x.uid===it.pairId);
   const sup=partner?`<span class="tag">Superserie con ${esc(EXMAP[partner.exId].name)}</span>`:'';
   const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(ex.name+' cómo hacer técnica');
+  const first=(!S.last[it.exId]&&!d.w&&ex.needs.length)?startKg(ex):0;
   const dots=it.done.map((x,k)=>`<i class="${x.ok?'ok':k===i?'cur':''}"></i>`).join('');
   const stp=(f,label,val,ph)=>`<div class="fstep"><label for="f-${f}">${label}</label><div class="fctl"><button class="sb" data-act="step" data-f="${f}" data-d="-1" data-i="${i}" aria-label="Bajar ${label}">−</button><input id="f-${f}" type="text" inputmode="${f==='w'?'decimal':'numeric'}" data-f="${f}" data-i="${i}" value="${esc(val)}" placeholder="${ph}" aria-label="${label}"><button class="sb" data-act="step" data-f="${f}" data-d="1" data-i="${i}" aria-label="Subir ${label}">+</button></div></div>`;
   return `<div class="fwrap">${head}
@@ -193,15 +194,21 @@ function viewFocus(){
     <div class="fdots" aria-hidden="true">${dots}</div>
     <p class="hint">${esc(hint(it.exId))}</p>
     ${stp('w','Peso (kg)',d.w,'kg')}
+    ${first?`<button class="btn small" data-act="usew" data-v="${first}" data-i="${i}">Usar ${first} kg para empezar</button>`:''}
     ${stp('r',ex.unit?'Segundos':'Repeticiones',d.r,ex.unit?'seg':'reps')}
     <button class="btn primary block big" data-act="tick" data-i="${i}">Listo, serie hecha</button>
     <div class="acts">
       <a class="btn small" href="${yt}" target="_blank" rel="noopener">▶ Ver video</a>
+      ${lastOk>=0?`<button class="btn small" data-act="tick" data-i="${lastOk}">Deshacer serie ${lastOk+1}</button>`:''}
+      <button class="tog" data-act="tog" data-v="ses" aria-expanded="${!!hoyOpen.ses}">Más</button>
+    </div>
+    ${hoyOpen.ses?`<div class="acts">
       ${dn===0&&it.done.every(x=>!x.ok)?'<button class="btn small" data-act="swap">Cambiar / no hay máquina</button>':''}
       <button class="btn small" data-act="addset">+ Serie</button>
-      ${lastOk>=0?`<button class="btn small" data-act="tick" data-i="${lastOk}">Deshacer serie ${lastOk+1}</button>`:''}
-    </div>
-  </article>${foot}</div>`;
+      <button class="btn small" data-act="sv" data-v="lista">Ver sesión completa</button>
+      <button class="btn small" data-act="timeopen">Me quedan menos minutos</button>
+    </div>`:''}
+  </article></div>`;
 }
 
 function viewSession(){

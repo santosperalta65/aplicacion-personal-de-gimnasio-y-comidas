@@ -25,6 +25,8 @@ function sug(exId,i){
   const r=top?(L.w?lo:hi):(L.reps[i]!==undefined?L.reps[i]:L.reps[L.reps.length-1]);
   return{w:w?String(w).replace('.',','):'',r:String(r)};
 }
+/* Peso para arrancar la primera vez, liviano: barra vacía, mancuernas chicas o un bloque de máquina. */
+function startKg(ex){return ex.needs.includes('barra')||ex.needs.includes('smith')?20:ex.needs.includes('mancuernas')?5:10}
 function hint(exId){
   const ex=EXMAP[exId],L=S.last[exId],[lo,hi]=repR(ex);
   if(!L)return 'Primera vez: arrancá liviano y buscá '+lo+'-'+hi+(ex.unit?' s':' reps')+' con buena técnica.';

@@ -86,3 +86,8 @@ Cada entrada dice qué se decidió, por qué y qué se descartó.
 ## 18. Después de la encuesta, directo a Hoy
 **Decisión:** al terminar la encuesta (o rehacerla) se abre **Hoy**, no Mi plan.
 **Por qué:** Mi plan era la pantalla con más texto de la app justo en el momento en que se espera ver qué hacer ahora. Surgió de la revisión de UX del 19/12 (ver ROADMAP, sección 8).
+
+## 19. Sesión en curso: menos botones y peso inicial
+**Decisión:** en "una serie a la vez" quedan a la vista "Ver video" y "Deshacer serie N" (solo si hay una serie hecha), más un "Más" que abre Cambiar, + Serie, Ver sesión completa y Me quedan menos minutos. El reloj de la sesión baja de tamaño y de peso visual.
+**Peso inicial:** la primera vez que se hace un ejercicio con equipo, un botón "Usar X kg para empezar" completa el peso: 20 kg con barra o Smith, 5 kg con mancuernas y 10 kg en máquinas y poleas. Son valores livianos y orientativos. Al marcar una serie, las que siguen arrancan con el mismo peso.
+**Por qué:** había 5 botones secundarios y el campo de peso vacío no decía qué poner. "Deshacer" no se esconde porque un toque errado en el gym tiene que poder corregirse al instante.
