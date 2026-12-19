@@ -20,6 +20,31 @@ function canNext(){
   if(st.id==='cardio')return a.cardio!==null;
   return true;
 }
+/* Bienvenida: cuatro pantallas saltables antes de la encuesta, con "Ya tengo un respaldo" para restaurar datos. */
+const WEL=[
+  {img:'horni-flex',w:200,t:'¡Hola! Soy Horni',p:'Tu coach de gimnasio. Construimos tu progreso ladrillo a ladrillo.'},
+  {img:'horni-listo',w:110,t:'Cada día, tu plan',p:'Te digo qué entrenar según tu semana, tu descanso y el tiempo que tengas. Y siempre te explico por qué.',demo:'<div class="card" style="text-align:left"><b>Hoy · Pecho y tríceps</b><br><span class="muted">45 min · 5 ejercicios</span></div>'},
+  {img:'horni-ladrillo',w:110,t:'Anotá y subí de carga',p:'Registrás cada serie con un toque, el descanso corre solo y te aviso cuándo conviene subir el peso.',demo:'<div class="card" style="text-align:left"><b>Press banca</b><br><span class="muted">Serie 2 de 3 · 62,5 kg × 8</span></div>'},
+  {rk:true,t:'Crecé con Horni',p:'Cada sesión es un ladrillo. Con ellos subís de rango, de Huevo a Maestro Hornero. Los rangos nunca bajan.'}
+];
+function viewWelcome(){
+  const w=welcome;
+  if(w.restore)return `<div class="wel"><h1>Restaurar mis datos</h1><p class="sub">Pegá el respaldo que copiaste desde Mi gym.</p>
+  <textarea id="bk" aria-label="Respaldo" placeholder="Pegá acá el respaldo"></textarea>
+  <div class="stack" style="margin-top:14px;width:100%"><button class="btn primary block big" data-act="restoredata">Restaurar</button><button class="btn block" data-act="w-restore">Volver</button></div></div>`;
+  const st=WEL[w.i],last=w.i===WEL.length-1;
+  const pic=st.rk?`<div class="wrk">${['huevo','pichon','volanton','hornero','fornido'].map(k=>`<img src="img/rango-${k}.webp" alt="" decoding="async">`).join('')}</div>`
+    :`<img class="wpic" src="img/${st.img}.webp" width="${st.w}" alt="" decoding="async">`;
+  return `<div class="wel">
+    <div class="wtop">${w.i>0?'<button class="btn small" data-act="w-back">Atrás</button>':'<span></span>'}${last?'<span></span>':'<button class="btn small" data-act="w-skip">Saltar</button>'}</div>
+    <div class="wmid">${pic}<h1>${st.t}</h1>${st.demo||''}<p class="wp">${st.p}</p></div>
+    <div class="pg" aria-label="Pantalla ${w.i+1} de ${WEL.length}">${WEL.map((_,k)=>`<i class="${k===w.i?'on':''}"></i>`).join('')}</div>
+    <div class="stack" style="width:100%">
+      <button class="btn primary block big" data-act="${last?'w-skip':'w-next'}">${last?'Armar mi plan':w.i===0?'Empezar':'Seguir'}</button>
+      ${last?`<p class="muted" style="text-align:center;font-size:14px">${OB.length} preguntas cortas</p>`:''}
+      ${w.i===0?'<button class="btn block" data-act="w-restore">Ya tengo un respaldo</button>':''}
+    </div></div>`;
+}
 function viewOb(){
   const st=OB[ob.step],a=ob.ans,n=OB.length;
   let body='';
@@ -259,7 +284,7 @@ function viewGym(){
 function render(){
   const inOb=!!ob;
   $('#nav').hidden=inOb;
-  $('#app').innerHTML=inOb?viewOb():tab==='hoy'?viewHoy():tab==='plan'?viewPlan():tab==='hist'?viewHist():viewGym();
+  $('#app').innerHTML=inOb?(welcome?viewWelcome():viewOb()):tab==='hoy'?viewHoy():tab==='plan'?viewPlan():tab==='hist'?viewHist():viewGym();
   ['hoy','plan','hist','gym'].forEach(t=>{const b=$('#nav-'+t);if(t===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   renderSheet();
 }

@@ -26,7 +26,7 @@ function load(){
 }
 let S=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-let tab=S.goals?'hoy':'plan',selDay=null,sheet=null,timer=null,toastT=null,ob=S.goals?null:newOb(),force=false;
+let tab=S.goals?'hoy':'plan',selDay=null,sheet=null,timer=null,toastT=null,ob=S.goals?null:newOb(),force=false,welcome=(!S.goals&&!S.pref.welcomed)?{i:0,restore:false}:null;
 
 const prof=()=>S.profiles.find(p=>p.id===S.profileId)||S.profiles[0];
 const pains=()=>S.goals?S.goals.pains:[];
