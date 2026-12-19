@@ -12,7 +12,7 @@ Estados: hecho, en curso, pendiente.
 
 ## 2. App instalable y sin conexión — en curso
 - Hecho: `manifest.webmanifest`, íconos y service worker (`sw.js`) que guarda la app y las tipografías. Probado sin conexión en un servidor local.
-- Pendiente: publicar en GitHub Pages (requiere decidir si el repo pasa a público).
+- Hecho: publicada en GitHub Pages (el repo es público).
 - Pendiente: instalar en Android desde Chrome y probar en el celular.
 - Pendiente: migrar los datos del artifact de claude.ai con el respaldo JSON.
 
@@ -35,13 +35,13 @@ Estados: hecho, en curso, pendiente.
 - Apps Script como proxy hacia la API de Claude, con la clave guardada ahí.
 - Estimar comidas por foto, conversar con el coach y resumir la semana.
 
-## 7. Identidad visual (Horni) — en curso
+## 7. Identidad visual (Horni) — hecho, con ajustes pendientes
 Decisiones en `docs/decisiones.md` (11 a 14). Se implementa en pull requests chicos, uno por tema:
-- En curso: colores "Amanecer" y tipografía Baloo 2 + Nunito, en claro y oscuro.
-- Hecho (en revisión): ícono de Horni en `icons/` (192, 512, maskable y apple-touch).
-- Hecho (en revisión): Horni en Hoy, con cuatro poses según el estado del día (imágenes WebP en `img/`).
-- Hecho (en revisión): sesión en curso, una serie a la vez, con la lista completa como alternativa (se elige en Mi gym).
-- Hecho (en revisión): bienvenida de 4 pantallas saltables antes de la encuesta, con "Ya tengo un respaldo".
-- Hecho (en revisión): rangos y progreso (6 etapas) en Historial, y pantalla de subida de rango al guardar una sesión.
+- Hecho: colores "Amanecer" y tipografía Baloo 2 + Nunito, en claro y oscuro.
+- Hecho: ícono de Horni en `icons/` (192, 512, maskable y apple-touch).
+- Hecho: Horni en Hoy, con cuatro poses según el estado del día (imágenes WebP en `img/`).
+- Hecho: sesión en curso, una serie a la vez, con la lista completa como alternativa (se elige en Mi gym).
+- Hecho: bienvenida de 4 pantallas saltables antes de la encuesta, con "Ya tengo un respaldo".
+- Hecho: rangos y progreso (6 etapas) en Historial, y pantalla de subida de rango al guardar una sesión.
 - Pendiente: Horni en Comidas (cuando exista la pestaña, ver sección 4) y descanso a pantalla completa con Horni.
 - Pendiente: probar la paleta con luz fuerte de gimnasio y ajustar contraste si hace falta.
