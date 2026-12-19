@@ -10,11 +10,11 @@ Estados: hecho, en curso, pendiente.
 - Encuesta inicial y recomendación diaria (día, sesiones de la semana, descanso por músculo).
 - Coach: ritmo real, músculos flojos, estancamiento, racha y semana liviana.
 
-## 2. App instalable y sin conexión — pendiente
-- Publicar en GitHub Pages (decidir si el repo pasa a público).
-- `manifest.json`, íconos y service worker que guarde la app y las tipografías.
-- Instalación en Android desde Chrome.
-- Migrar los datos del artifact de claude.ai con el respaldo JSON.
+## 2. App instalable y sin conexión — en curso
+- Hecho: `manifest.webmanifest`, íconos y service worker (`sw.js`) que guarda la app y las tipografías. Probado sin conexión en un servidor local.
+- Pendiente: publicar en GitHub Pages (requiere decidir si el repo pasa a público).
+- Pendiente: instalar en Android desde Chrome y probar en el celular.
+- Pendiente: migrar los datos del artifact de claude.ai con el respaldo JSON.
 
 ## 3. Videos de los ejercicios — pendiente
 - Hoy el botón abre una búsqueda en YouTube.
