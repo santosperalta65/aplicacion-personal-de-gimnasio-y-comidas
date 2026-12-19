@@ -13,7 +13,15 @@ Este archivo describe el proyecto, no a la persona. Los datos del usuario (objet
 
 ## Arquitectura
 
-- Todo está en un único `index.html`: HTML, CSS y JS sin dependencias ni build.
+- Sin dependencias ni build: `index.html` es solo el esqueleto y carga `estilos.css` y los scripts de `js/`, en este orden (cada uno usa lo que definieron los anteriores):
+  - `js/base.js`: utilidades sin estado.
+  - `js/ejercicios.js`: equipamiento, biblioteca de ejercicios (`EX`), plantillas (`TPL`) y divisiones (`SPLITS`).
+  - `js/estado.js`: estado y `localStorage`, perfil del gym y ayudas derivadas.
+  - `js/coach.js`: contexto de la semana, recomendación del día e insights.
+  - `js/sesion.js`: armado de la sesión, series sugeridas, alternativas y cambios.
+  - `js/pantallas.js`: encuesta y todas las pantallas.
+  - `js/app.js`: reloj de descanso, acciones, eventos y service worker.
+- Para un cambio, abrir solo el archivo que corresponde. Si se suma un archivo, agregarlo a `index.html` (en orden) y a `APP_FILES` en `sw.js`.
 - Estado en `localStorage` bajo la clave `rutina-adaptable.v1`. Hay respaldo manual en JSON desde la pestaña Mi gym.
 - El coach es un **motor de reglas** determinista, sin IA. Cada recomendación muestra su motivo.
 - Biblioteca de ejercicios en el array `EX`, con patrón de movimiento (`slot`), músculo, equipo requerido y estrés articular. Las alternativas salen del mismo `slot` y músculo, filtradas por el equipo disponible.
@@ -31,12 +39,12 @@ Este archivo describe el proyecto, no a la persona. Los datos del usuario (objet
 ## PWA
 
 - `manifest.webmanifest`, `icons/` y `sw.js` hacen la app instalable y utilizable sin conexión. Las rutas son relativas porque Pages la sirve desde una subcarpeta.
-- Al cambiar `index.html`, el manifest o los íconos, **subir `VERSION` en `sw.js`**. Si no, el teléfono sigue mostrando la copia vieja.
+- Al cambiar cualquier archivo de la app (`index.html`, `estilos.css`, `js/`, manifest o íconos), **subir `VERSION` en `sw.js`**. Si no, el teléfono sigue mostrando la copia vieja.
 - Los archivos de la app se sirven desde la copia guardada y se actualizan en segundo plano: un cambio se ve en la segunda apertura.
 
 ## Cómo probar
 
-Abrir `index.html` en el navegador. Para una revisión automática se puede usar Playwright contra `file://`: completar la encuesta, cargar un historial de prueba por `localStorage` y mirar la pestaña Hoy y los errores de consola.
+Abrir `index.html` en el navegador (funciona con `file://`). Para una revisión automática se puede usar Playwright contra `file://`: completar la encuesta, cargar un historial de prueba por `localStorage` y mirar la pestaña Hoy y los errores de consola.
 
 ## Más contexto
 

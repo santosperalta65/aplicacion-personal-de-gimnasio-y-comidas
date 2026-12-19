@@ -1,11 +1,19 @@
 /* Service worker de Rutina adaptable.
    Subir VERSION cada vez que cambie index.html, el manifest o los íconos. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const APP_CACHE = 'app-' + VERSION;
 const FONT_CACHE = 'fonts-v1';
 const APP_FILES = [
   './',
   './index.html',
+  './estilos.css',
+  './js/base.js',
+  './js/ejercicios.js',
+  './js/estado.js',
+  './js/coach.js',
+  './js/sesion.js',
+  './js/pantallas.js',
+  './js/app.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
