@@ -27,8 +27,11 @@ function finish(){
   });
   const c=s.items.find(i=>i.exId==='cardio'),cardio=c&&c.done[0].ok?c.min:0;
   if(!entries.length&&!cardio){S.session=null;save();toast('No había series hechas: no se guardó');tab='hoy';render();return}
+  const r0=rankIdx(bricks());
   S.history.unshift({id:s.id,date:s.start,mins:Math.max(1,Math.round((Date.now()-s.start)/60000)),name:s.name.replace(' (mínima)',''),entries,cardio});
-  S.rotation++;S.session=null;selDay=null;force=false;timer=null;save();tab='hoy';toast('Sesión guardada');render();window.scrollTo(0,0);
+  S.rotation++;S.session=null;selDay=null;force=false;timer=null;save();tab='hoy';toast('Sesión guardada');
+  const r1=rankIdx(bricks());if(r1>r0)sheet={type:'rankup',to:r1};
+  render();window.scrollTo(0,0);
 }
 
 document.addEventListener('click',e=>{

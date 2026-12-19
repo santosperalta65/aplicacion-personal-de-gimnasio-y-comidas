@@ -242,6 +242,15 @@ function viewPlan(){
   <div class="stack" style="margin-top:18px"><button class="btn primary block" data-act="tab" data-v="hoy">Ver qué toca hoy</button><button class="btn block" data-act="redo">Rehacer la encuesta</button></div>`;
 }
 
+function rankCard(){
+  const n=bricks(),i=rankIdx(n),r=RANKS[i],nx=RANKS[i+1];
+  const pct=nx?Math.round((n-r.min)/(nx.min-r.min)*100):100;
+  const strip=RANKS.map((x,k)=>`<figure class="rk ${k===i?'cur':k<i?'':'lock'}"><img src="img/rango-${x.k}.webp" alt="" decoding="async"><figcaption>${x.n}</figcaption></figure>`).join('');
+  return `<div class="card rank"><div class="rtop"><img src="img/rango-${r.k}.webp" alt="" decoding="async"><div><h3>${r.n}</h3><p class="muted" style="font-size:14px">${n} ${n===1?'ladrillo':'ladrillos'} · ${r.d}</p></div></div>
+  ${nx?`<div class="rbar" role="progressbar" aria-valuemin="0" aria-valuemax="${nx.min}" aria-valuenow="${n}" aria-label="Progreso al próximo rango"><i style="width:${pct}%"></i></div><p class="muted" style="font-size:13px">Te faltan ${nx.min-n} para ${nx.n}</p>`:'<p class="muted" style="font-size:13px">Llegaste al rango más alto. Seguí sumando ladrillos.</p>'}
+  <div class="rstrip" aria-label="Todos los rangos">${strip}</div>
+  <p class="muted" style="font-size:13px">Cada sesión guardada es un ladrillo. Los rangos nunca bajan.</p></div>`;
+}
 function viewHist(){
   const now=Date.now(),wk=S.history.filter(h=>now-h.date<7*DAY);
   const sets={};MUSCLES.forEach(m=>sets[m]=0);
@@ -255,6 +264,7 @@ function viewHist(){
     return `<details><summary><span>${esc(d)} · ${esc(h.name)}</span><span class="muted">${h.mins} min</span></summary><p class="muted" style="font-size:14px;margin-top:6px">${nSets} series · ${nf.format(Math.round(vol))} kg de volumen${h.cardio?' · cardio '+h.cardio+' min':''}</p>${det}</details>`;
   }).join('');
   return `<h1>Historial</h1><p class="sub">${S.history.length} sesiones guardadas</p>
+  <h2>Tu rango</h2>${rankCard()}
   <h2>Series por músculo · últimos 7 días</h2>
   <div class="card">${bars}<p class="muted" style="font-size:13px;margin-top:8px">Referencia para crecer: 10 series por músculo por semana. En verde si lo alcanzaste.</p></div>
   <h2>Sesiones</h2>
@@ -301,6 +311,9 @@ function renderSheet(){
     <div style="margin-top:14px"><button class="btn block" data-act="closesheet">Cerrar</button></div>`;
   }else if(sheet.type==='time'){
     h=`<h1>¿Cuánto te queda?</h1><p class="sub">Dejo lo más importante y descarto el resto.</p><div class="chips" style="margin:14px 0">${[10,15,20,30,40,50].map(m=>`<button class="chip" data-act="replan" data-v="${m}">${m} min</button>`).join('')}</div><button class="btn block" data-act="closesheet">Cerrar</button>`;
+  }else if(sheet.type==='rankup'){
+    const r=RANKS[sheet.to],o=RANKS[sheet.to-1];
+    h=`<div class="up"><h1>¡Subiste de rango!</h1><div class="uprow"><img src="img/rango-${o.k}.webp" alt="" class="was"><span aria-hidden="true">→</span><img src="img/rango-${r.k}.webp" alt=""></div><h3>${r.n}</h3><p class="sub">Ladrillo ${bricks()}. ${r.d}</p>${RANKS[sheet.to+1]?`<p class="muted" style="font-size:14px">Próximo: ${RANKS[sheet.to+1].n} a los ${RANKS[sheet.to+1].min} ladrillos.</p>`:''}<div style="margin-top:14px"><button class="btn primary block big" data-act="closesheet">Seguir sumando</button></div></div>`;
   }else if(sheet.type==='discard'){
     h=`<h1>¿Descartar?</h1><p class="sub">Se pierde lo que registraste en esta sesión.</p><div class="stack" style="margin-top:14px"><button class="btn block danger" data-act="discard">Sí, descartar</button><button class="btn block" data-act="closesheet">Seguir entrenando</button></div>`;
   }

@@ -52,7 +52,7 @@ Cada entrada dice qué se decidió, por qué y qué se descartó.
 ## 11. Identidad visual: Horni, el hornero coach
 **Decisión:** la app tiene una mascota, Horni, un hornero (ave) trabado pero simpático que hace de coach. Cada sesión es un "ladrillo" y el progreso se cuenta en ladrillos.
 **Por qué:** ningún gimnasio ni app de comidas tiene un coach con carácter propio, y la idea de construir el progreso ladrillo a ladrillo se apoya en lo que la app ya hace (racha, semana liviana, versión mínima). Se descartó el toro por ser lo más común del rubro y una versión de estética de obra por verse "mala onda".
-**Coach y rangos:** el Horni adulto es siempre el coach que habla. Los rangos son el progreso del usuario y viven en una pantalla aparte: Huevo (0-2 ladrillos), Pichón (3-11), Volantón (12-35), Hornero (36-80), Hornero Fornido (81-199) y Maestro Hornero (200+). Los rangos solo suben, nunca bajan, para no generar culpa. Los umbrales son una estimación a ajustar con el uso.
+**Coach y rangos:** el Horni adulto es siempre el coach que habla. Los rangos son el progreso del usuario y viven en una pantalla aparte: Huevo (0-2 ladrillos), Pichón (3-11), Volantón (12-35), Hornero (36-80), Hornero Fornido (81-199) y Maestro Hornero (200+). Los rangos solo suben, nunca bajan, para no generar culpa. Los umbrales son una estimación a ajustar con el uso. Implementado en `RANKS` (`js/estado.js`): los ladrillos son las sesiones guardadas, se muestran en Historial y al subir de rango aparece una hoja de celebración.
 **Reglas de aparición:** Horni aparece en Hoy, en logros y al subir de rango. Nunca tapa una acción.
 
 ## 12. Paleta "Amanecer" y tipografía
