@@ -144,3 +144,21 @@ details summary{cursor:pointer;font-weight:600;display:flex;justify-content:spac
 .pg{display:flex;gap:6px;justify-content:center}
 .pg i{width:8px;height:8px;border-radius:50%;background:var(--line)}
 .pg i.on{width:22px;border-radius:5px;background:var(--accent)}
+
+/* rangos */
+.rank{display:flex;flex-direction:column;gap:10px}
+.rtop{display:flex;gap:12px;align-items:center}
+.rtop img{width:84px;height:auto;flex:none}
+.rbar{height:12px;border-radius:8px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
+.rbar i{display:block;height:100%;background:var(--accent);border-radius:8px}
+.rstrip{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;align-items:end}
+.rk{margin:0;text-align:center}
+.rk img{width:100%;height:auto;display:block}
+.rk figcaption{font-size:10px;line-height:1.1;color:var(--muted);margin-top:2px}
+.rk.lock img{filter:grayscale(1);opacity:.35}
+.rk.cur figcaption{color:var(--accent-text);font-weight:800}
+.up{text-align:center}
+.uprow{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:10px 0}
+.uprow img{height:auto;width:42%}
+.uprow img.was{width:26%;opacity:.55}
+.uprow span{font:800 28px var(--display);color:var(--accent-text);padding-bottom:40px}

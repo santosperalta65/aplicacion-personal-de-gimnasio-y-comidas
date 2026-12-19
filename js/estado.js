@@ -42,3 +42,15 @@ function todayCfg(){
   return S.today;
 }
 const deloadOn=()=>S.deload===weekStartOf(Date.now());
+
+/* Rangos de Horni: cada sesión guardada es un "ladrillo". Solo suben, nunca bajan (el historial no se borra). */
+const RANKS=[
+  {k:'huevo',n:'Huevo',min:0,d:'Todavía no salió, pero ya tiene la vincha puesta.'},
+  {k:'pichon',n:'Pichón',min:3,d:'Chiquito y esponjoso. Ya arrancó.'},
+  {k:'volanton',n:'Volantón',min:12,d:'Ya abre las alas.'},
+  {k:'hornero',n:'Hornero',min:36,d:'Atlético y constante.'},
+  {k:'fornido',n:'Hornero Fornido',min:81,d:'Trabado de verdad.'},
+  {k:'maestro',n:'Maestro Hornero',min:200,d:'Medalla de oro y ladrillo en alto.'}
+];
+const bricks=()=>S.history.length;
+const rankIdx=n=>{let r=0;RANKS.forEach((x,i)=>{if(n>=x.min)r=i});return r};
