@@ -43,3 +43,8 @@ Cada entrada dice qué se decidió, por qué y qué se descartó.
 ## 9. Nada personal en el repo
 **Decisión:** el repo contiene el código y el contexto del proyecto. Los datos y preferencias del usuario viven solo en la app.
 **Por qué:** el repo puede pasar a público para usar GitHub Pages y las claves de API nunca deben estar ahí.
+
+## 10. Service worker: copia primero, actualización en segundo plano
+**Decisión:** los archivos de la app se responden desde la copia guardada y se actualizan por detrás. Las tipografías de Google se guardan la primera vez que se abre con conexión.
+**Por qué:** abre al instante y sin señal. Si la primera apertura es sin conexión, se usan tipografías de reserva del sistema.
+**Consecuencia:** un cambio de código se ve recién en la segunda apertura, y hay que subir `VERSION` en `sw.js` en cada cambio para renovar la copia.

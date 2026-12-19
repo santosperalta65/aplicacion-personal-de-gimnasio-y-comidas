@@ -28,6 +28,12 @@ Este archivo describe el proyecto, no a la persona. Los datos del usuario (objet
 - Nada personal ni secretos en el repo. Las claves de API van en Apps Script, nunca acá.
 - Cambios de código en una rama por tema y se juntan a `main` con un pull request chico. Solo se abre un PR si se pide.
 
+## PWA
+
+- `manifest.webmanifest`, `icons/` y `sw.js` hacen la app instalable y utilizable sin conexión. Las rutas son relativas porque Pages la sirve desde una subcarpeta.
+- Al cambiar `index.html`, el manifest o los íconos, **subir `VERSION` en `sw.js`**. Si no, el teléfono sigue mostrando la copia vieja.
+- Los archivos de la app se sirven desde la copia guardada y se actualizan en segundo plano: un cambio se ve en la segunda apertura.
+
 ## Cómo probar
 
 Abrir `index.html` en el navegador. Para una revisión automática se puede usar Playwright contra `file://`: completar la encuesta, cargar un historial de prueba por `localStorage` y mirar la pestaña Hoy y los errores de consola.
