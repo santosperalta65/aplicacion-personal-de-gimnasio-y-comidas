@@ -38,7 +38,7 @@ Estados: hecho, en curso, pendiente.
 ## 7. Identidad visual (Horni) — en curso
 Decisiones en `docs/decisiones.md` (11 a 14). Se implementa en pull requests chicos, uno por tema:
 - En curso: colores "Amanecer" y tipografía Baloo 2 + Nunito, en claro y oscuro.
-- Pendiente: ícono de la app (`icons/`) y colores del manifest.
+- Hecho (en revisión): ícono de Horni en `icons/` (192, 512, maskable y apple-touch).
 - Pendiente: Horni en Hoy (optimizar imágenes a WebP y sumarlas a `APP_FILES`).
 - Pendiente: pantalla de sesión en curso, una serie a la vez.
 - Pendiente: bienvenida de 4 pantallas antes de la encuesta.
