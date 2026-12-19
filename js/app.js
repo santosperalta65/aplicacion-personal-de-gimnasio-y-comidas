@@ -54,6 +54,7 @@ document.addEventListener('click',e=>{
     case 'ob-cancel':ob=null;render();break;
     case 'redo':ob={step:0,ans:Object.assign(newOb().ans,S.goals,{avail:[...S.goals.avail],focus:[...S.goals.focus],pains:[...S.goals.pains],cardio:S.goals.cardio?'si':'no'})};render();window.scrollTo(0,0);break;
     case 'today':{const T=todayCfg();T[b.dataset.k]=b.dataset.k==='time'?Number(b.dataset.v):b.dataset.v;save();render();break}
+    case 'tog':hoyOpen[b.dataset.v]=!hoyOpen[b.dataset.v];render();break;
     case 'force':force=true;render();break;
     case 'ins':{
       const [k,v]=b.dataset.v.split(':');

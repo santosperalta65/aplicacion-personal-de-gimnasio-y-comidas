@@ -162,3 +162,6 @@ details summary{cursor:pointer;font-weight:600;display:flex;justify-content:spac
 .uprow img{height:auto;width:42%}
 .uprow img.was{width:26%;opacity:.55}
 .uprow span{font:800 28px var(--display);color:var(--accent-text);padding-bottom:40px}
+
+.tog{background:none;border:0;color:var(--accent-text);font:inherit;font-weight:700;min-height:44px;padding:0 12px 0 0;cursor:pointer;text-decoration:underline}
+.tog[aria-expanded="true"]::after{content:" ▴"}.tog[aria-expanded="false"]::after{content:" ▾"}
