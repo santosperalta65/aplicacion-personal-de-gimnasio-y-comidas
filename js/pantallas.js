@@ -86,6 +86,8 @@ const HORNI={listo:[176,193],ladrillo:[176,163],descanso:[176,172],festejo:[176,
 const HORNI_POSE={go:'listo',must:'ladrillo',rest:'descanso',done:'festejo',weekdone:'festejo'};
 const horniImg=pose=>{const d=HORNI[pose]||HORNI.listo;return `<img class="horni" src="img/horni-${HORNI[pose]?pose:'listo'}.webp" width="${d[0]}" height="${d[1]}" alt="" decoding="async">`};
 
+/* Hoy: lo secundario (motivos, ajustes, lista, más notas) está plegado. El estado se guarda acá para que sobreviva al render. */
+const hoyOpen={};
 function viewHoy(){
   if(S.session)return viewSession();
   const R=recommend(),c=R.c,G=S.goals,T=todayCfg(),st=R.state;
@@ -96,30 +98,35 @@ function viewHoy(){
   if(st==='must')lead=`<p style="font-weight:600">${esc(R.best.d.n)}</p>`;
   if(st==='done')lead='<p>Buen trabajo. Descansá y comé bien.</p>';
   if(st==='weekdone')lead=`<p>Hiciste ${c.week.length} sesiones y tu ideal era ${G.ideal}. Si te quedan ganas, caminá o hacé cardio suave.</p>`;
-  const reco=`<div class="reco ${cls}">${horniImg(HORNI_POSE[st])}<h1>${titles[st]}</h1>${lead}<ul class="why">${R.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${showB?'':'<div style="margin-top:14px"><button class="btn small" data-act="force">Entrenar igual</button></div>'}</div>`;
+  const why=`<button class="tog" data-act="tog" data-v="why" aria-expanded="${!!hoyOpen.why}">¿Por qué?</button>${hoyOpen.why?`<ul class="why">${R.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}`;
+  const reco=`<div class="reco ${cls}">${horniImg(HORNI_POSE[st])}<h1>${titles[st]}</h1>${lead}${why}${showB?'':'<div style="margin-top:14px"><button class="btn small" data-act="force">Entrenar igual</button></div>'}</div>`;
   let builder='';
   if(showB){
     const pl=makePlan(),split=SPLITS[G.ideal];
-    const rows=pl.kept.map(i=>{const ex=EXMAP[i.exId];return `<div class="plan-row"><span class="t">${esc(ex.name)}${i.pairId?' <span class="tag">superserie</span>':''}</span><span class="s">${i.sets} × ${repTxt(ex)}</span></div>`}).join('')+(pl.cardio?`<div class="plan-row"><span class="t">Cardio suave (cinta inclinada o bici)</span><span class="s">${pl.cardio} min</span></div>`:'');
-    const out=pl.dropped.length?`<p class="muted" style="margin-top:10px;font-size:14px">Quedan fuera por tiempo: ${pl.dropped.map(d=>esc(EXMAP[d.exId].name)).join(', ')}.</p>`:'';
+    const rows=pl.kept.map(i=>{const ex=EXMAP[i.exId];return `<div class="plan-row"><span class="t">${esc(ex.name)}${i.pairId?' <span class="tag">superserie</span>':''}</span><span class="s">${i.sets} × ${repTxt(ex)}</span></div>`}).join('')+(pl.cardio?`<div class="plan-row"><span class="t">Cardio suave</span><span class="s">${pl.cardio} min</span></div>`:'');
+    const out=pl.dropped.length?`<p class="muted" style="margin-top:10px;font-size:14px">Fuera por tiempo: ${pl.dropped.map(d=>esc(EXMAP[d.exId].name)).join(', ')}.</p>`:'';
+    const n=pl.kept.length;
+    const adj=hoyOpen.adj?`<div class="card" style="margin-top:8px">
+      <h2 style="margin-top:0">¿Cómo venís hoy?</h2>
+      <div class="chips">${GANAS.map(([v,l])=>chip('today','ganas',v,l,T.ganas===v)).join('')}</div>
+      <h2>Tiempo</h2>
+      <div class="chips">${[30,45,60,75,90].map(m=>chip('today','time',m,m+' min',T.time===m)).join('')}</div>
+      <h2>Sesión</h2>
+      <select id="daySel" aria-label="Día de la rutina">${split.map((d,i)=>`<option value="${i}" ${i===pl.idx?'selected':''}>${d.n}${i===R.best.i?' (recomendado)':''}</option>`).join('')}</select></div>`:'';
+    const exs=hoyOpen.ex?`<div class="card" style="margin-top:8px">${rows||'<p class="muted">No hay ejercicios posibles con este equipo y estas molestias. Revisá Mi gym.</p>'}${out}</div>`:'';
     builder=`
-    <h2>¿Cómo venís hoy?</h2>
-    <div class="chips">${GANAS.map(([v,l])=>chip('today','ganas',v,l,T.ganas===v)).join('')}</div>
-    <p class="muted" style="font-size:14px;margin-top:8px">${GANAS.find(g=>g[0]===T.ganas)[2]}</p>
-    <h2>Tiempo que tenés hoy</h2>
-    <div class="chips">${[30,45,60,75,90].map(m=>chip('today','time',m,m+' min',T.time===m)).join('')}</div>
-    <h2>Sesión</h2>
-    <select id="daySel" aria-label="Día de la rutina">${split.map((d,i)=>`<option value="${i}" ${i===pl.idx?'selected':''}>${d.n}${i===R.best.i?' (recomendado)':''}</option>`).join('')}</select>
-    <div class="card" style="margin-top:12px">
-      <div class="big">≈ ${pl.totalMin} min</div><div class="muted" style="font-size:14px;margin-bottom:8px">incluye entrada en calor</div>
-      ${rows||'<p class="muted">No hay ejercicios posibles con este equipo y estas molestias. Revisá Mi gym.</p>'}${out}
-      ${deloadOn()?'<p class="tag good">Semana liviana</p>':''}
-    </div>
-    <div style="margin-top:16px"><button class="btn primary block" data-act="start" ${pl.kept.length?'':'disabled'}>Empezar sesión</button></div>`;
+    <div class="card" style="margin-top:14px">
+      <div class="big" style="font-size:24px">≈ ${pl.totalMin} min · ${n} ${n===1?'ejercicio':'ejercicios'}</div>
+      ${deloadOn()?'<p class="tag good" style="margin-top:6px">Semana liviana</p>':''}
+      <div style="margin-top:12px"><button class="btn primary block big" data-act="start" ${n?'':'disabled'}>Empezar sesión</button></div>
+      <div class="acts" style="margin-top:8px"><button class="tog" data-act="tog" data-v="adj" aria-expanded="${!!hoyOpen.adj}">Ajustar</button><button class="tog" data-act="tog" data-v="ex" aria-expanded="${!!hoyOpen.ex}">Ver ejercicios</button></div>
+    </div>${adj}${exs}`;
   }
   const il=insights(R);
-  if(!il.length)il.push({m:'Todo en orden: seguí con el plan y yo te aviso si veo algo para ajustar.'});
-  const ins=il.map(i=>`<div class="insight"><p>${esc(i.m)}</p>${i.b?`<div><button class="btn small primary" data-act="ins" data-v="${i.b[0]}">${i.b[1]}</button></div>`:''}</div>`).join('');
+  if(!il.length)il.push({m:'Todo en orden: seguí con el plan.'});
+  const insHTML=i=>`<div class="insight"><p>${esc(i.m)}</p>${i.b?`<div><button class="btn small primary" data-act="ins" data-v="${i.b[0]}">${i.b[1]}</button></div>`:''}</div>`;
+  const rest=il.slice(1);
+  const ins=insHTML(il[0])+(rest.length?`<button class="tog" data-act="tog" data-v="more" aria-expanded="${!!hoyOpen.more}">Más del coach (${rest.length})</button>${hoyOpen.more?rest.map(insHTML).join(''):''}`:'');
   return `
   <div class="hdr"><div><h1 style="font-size:30px">${cap(DOWN[c.d0])}</h1><p class="sub">${c.week.length} de ${G.ideal} sesiones esta semana</p></div></div>
   <div class="card" style="margin:8px 0 14px">${weekStrip(c)}</div>

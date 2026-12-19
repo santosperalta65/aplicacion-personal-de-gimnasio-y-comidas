@@ -49,7 +49,8 @@ Decisiones en `docs/decisiones.md` (11 a 14). Se implementa en pull requests chi
 ## 8. Parte de gimnasio: más simple y propia — en curso
 Decisiones 15 y 16 en `docs/decisiones.md`. Un pull request chico por tema:
 - Hecho: nombre de la app, Hornero Gym.
-- Pendiente: Hoy con menos texto (una sola cosa por pantalla; el resto detrás de "Ajustar" y "¿Por qué?"). Después Mi plan, Historial, Mi gym y la encuesta.
+- Hecho: Hoy con menos texto (decisión 17).
+- Pendiente: lo mismo en sesión en curso, Mi plan, Historial, Mi gym y la encuesta.
 - Pendiente: rutina propia (días con ejercicios fijos) con pegar texto o editor a mano. La foto con IA queda en pausa.
 - Ideas: pared de ladrillos por series, aviso de récord personal, descanso a pantalla completa, gráfico de progreso.
 - Pendiente: verificar el nombre en Play Store y en el INPI.

@@ -77,3 +77,8 @@ Cada entrada dice qué se decidió, por qué y qué se descartó.
 ## 16. Foto de rutina con IA: en pausa
 **Decisión:** cargar una rutina desde una foto con IA queda afuera por ahora (Santos lo ve poco factible).
 **Alternativa prevista:** "rutina propia" (días con ejercicios fijos), con pegar texto o armarla a mano. Ver sección 8 del ROADMAP.
+
+## 17. Menos texto: una cosa por pantalla
+**Decisión:** cada pantalla muestra lo que decide y deja lo demás plegado detrás de un toque. En Hoy: Horni, el título, "≈ X min · N ejercicios" y "Empezar sesión". Los motivos van en "¿Por qué?", ganas, tiempo y sesión en "Ajustar", la lista en "Ver ejercicios" y solo se ve una nota del coach (el resto, en "Más del coach").
+**Por qué:** Hoy tenía unos 9 bloques de texto antes del botón y la gente se pierde. Los motivos no se borran porque explicar cada recomendación es parte de lo distinto de la app.
+**Cómo:** el estado de lo plegado vive en `hoyOpen` (`js/pantallas.js`) y no en `<details>`, porque la app vuelve a dibujar la pantalla en cada acción y un `<details>` se cerraría. Se aplica pantalla por pantalla, en pull requests chicos.
