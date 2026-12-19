@@ -48,3 +48,23 @@ Cada entrada dice qué se decidió, por qué y qué se descartó.
 **Decisión:** los archivos de la app se responden desde la copia guardada y se actualizan por detrás. Las tipografías de Google se guardan la primera vez que se abre con conexión.
 **Por qué:** abre al instante y sin señal. Si la primera apertura es sin conexión, se usan tipografías de reserva del sistema.
 **Consecuencia:** un cambio de código se ve recién en la segunda apertura, y hay que subir `VERSION` en `sw.js` en cada cambio para renovar la copia.
+
+## 11. Identidad visual: Horni, el hornero coach
+**Decisión:** la app tiene una mascota, Horni, un hornero (ave) trabado pero simpático que hace de coach. Cada sesión es un "ladrillo" y el progreso se cuenta en ladrillos.
+**Por qué:** ningún gimnasio ni app de comidas tiene un coach con carácter propio, y la idea de construir el progreso ladrillo a ladrillo se apoya en lo que la app ya hace (racha, semana liviana, versión mínima). Se descartó el toro por ser lo más común del rubro y una versión de estética de obra por verse "mala onda".
+**Coach y rangos:** el Horni adulto es siempre el coach que habla. Los rangos son el progreso del usuario y viven en una pantalla aparte: Huevo (0-2 ladrillos), Pichón (3-11), Volantón (12-35), Hornero (36-80), Hornero Fornido (81-199) y Maestro Hornero (200+). Los rangos solo suben, nunca bajan, para no generar culpa. Los umbrales son una estimación a ajustar con el uso.
+**Reglas de aparición:** Horni aparece en Hoy, en logros y al subir de rango. Nunca tapa una acción.
+
+## 12. Paleta "Amanecer" y tipografía
+**Decisión:** fondo crema `#FFF6E3`, verde vital `#2FBF71` para rellenos, verde bosque `#12664A` para texto de acento, celeste `#DDF3FC` para etiquetas. El modo oscuro usa verde bosque profundo `#0E2B24`, no negro. Títulos en Baloo 2 y texto en Nunito.
+**Por qué:** salud, motivación y esperanza, y distinta del azul de otras apps. El plumaje naranja de Horni contrasta con el verde.
+**Detalle técnico:** el verde vital no tiene contraste suficiente como texto sobre fondo claro, así que hay dos variables: `--accent` (relleno, con texto oscuro encima) y `--accent-text` (texto y foco).
+
+## 13. Sesión en curso: una serie a la vez
+**Decisión:** la pantalla de sesión muestra una serie a la vez, con peso y repeticiones grandes y un botón principal abajo. El descanso ocurre en la misma pantalla. Se suma "Ver sesión completa" (lista de series) y una opción en Mi gym para elegir entre las dos vistas.
+**Por qué:** se usa con una mano en el gym. La lista de series es más rápida para quien conoce su rutina, por eso queda como alternativa.
+**Estado:** decidido, todavía sin implementar.
+
+## 14. Bienvenida antes de la encuesta
+**Decisión:** antes de la encuesta, cuatro pantallas saltables: presentación de Horni, qué entrenar, registrar series y rangos. Incluye "Ya tengo un respaldo" para restaurar datos.
+**Estado:** decidido, todavía sin implementar.
