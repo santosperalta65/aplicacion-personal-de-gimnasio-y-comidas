@@ -236,16 +236,16 @@ function whyPlan(){
 }
 function viewPlan(){
   const G=S.goals,c=ctx(),split=SPLITS[G.ideal];
-  return `<h1>Mi plan</h1><p class="sub">Armado con tu encuesta. Se ajusta solo según lo que hacés.</p>
+  return `<h1>Mi plan</h1><p class="sub">Tu perfil y tu rutina. Tocá un dato para cambiarlo.</p>
   <h2>Esta semana</h2><div class="card">${weekStrip(c)}<p class="muted" style="font-size:14px;margin-top:10px">${c.week.length} de ${G.ideal} sesiones · mínimo ${G.min} · racha ${streakWeeks(c)} semanas</p></div>
-  <h2>Tu perfil <span style="text-transform:none;letter-spacing:0;font-weight:600">· tocá para cambiar</span></h2>
+  <h2>Tu perfil</h2>
   <div class="card">
     ${[['goal','Objetivo',GOAL_L[G.goal]],['exp','Nivel',EXP_L[G.exp]],['freq','Frecuencia',G.ideal+' ideal · '+G.min+' mínimo'],['avail','Días habituales',G.avail.map(i=>cap(DOWN[i].slice(0,3))).join(', ')],['time','Tiempo típico',G.time+' min'],['focus','Prioridad',G.focus.length?G.focus.join(', '):'Pareja'],['pains','Molestias',G.pains.length?G.pains.join(', '):'Ninguna'],['cardio','Cardio final',G.cardio?'Sí, si sobra tiempo':'No']].map(([id,l,v])=>`<button class="kv kvb" data-act="ge-open" data-id="${id}"><span>${l}</span><span>${esc(v)} ›</span></button>`).join('')}
   </div>
   <h2>Tu rutina</h2>
   <div class="card">${split.map((d,i)=>`<div class="plan-row"><span class="t">${esc(d.n)}</span><span class="s">${dayMuscles(d).join(', ')}</span></div>`).join('')}<p class="muted" style="font-size:13px;margin-top:8px">No hay orden fijo: cada día el coach elige cuál toca.</p></div>
-  <h2>Por qué este plan</h2>
-  <div class="card"><ul class="why" style="margin:0">${whyPlan().map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>
+  <button class="tog" data-act="tog" data-v="whyplan" aria-expanded="${!!hoyOpen.whyplan}">¿Por qué este plan?</button>
+  ${hoyOpen.whyplan?`<div class="card"><ul class="why" style="margin:0">${whyPlan().map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}
   <div class="stack" style="margin-top:18px"><button class="btn primary block" data-act="tab" data-v="hoy">Ver qué toca hoy</button><button class="btn block" data-act="redo">Rehacer la encuesta</button></div>`;
 }
 
@@ -255,8 +255,8 @@ function rankCard(){
   const strip=RANKS.map((x,k)=>`<figure class="rk ${k===i?'cur':k<i?'':'lock'}"><img src="img/rango-${x.k}.webp" alt="" decoding="async"><figcaption>${x.n}</figcaption></figure>`).join('');
   return `<div class="card rank"><div class="rtop"><img src="img/rango-${r.k}.webp" alt="" decoding="async"><div><h3>${r.n}</h3><p class="muted" style="font-size:14px">${n} ${n===1?'ladrillo':'ladrillos'} · ${r.d}</p></div></div>
   ${nx?`<div class="rbar" role="progressbar" aria-valuemin="0" aria-valuemax="${nx.min}" aria-valuenow="${n}" aria-label="Progreso al próximo rango"><i style="width:${pct}%"></i></div><p class="muted" style="font-size:13px">Te faltan ${nx.min-n} para ${nx.n}</p>`:'<p class="muted" style="font-size:13px">Llegaste al rango más alto. Seguí sumando ladrillos.</p>'}
-  <div class="rstrip" aria-label="Todos los rangos">${strip}</div>
-  <p class="muted" style="font-size:13px">Cada sesión guardada es un ladrillo. Los rangos nunca bajan.</p></div>`;
+  <button class="tog" data-act="tog" data-v="rangos" aria-expanded="${!!hoyOpen.rangos}">Ver todos los rangos</button>
+  ${hoyOpen.rangos?`<div class="rstrip" aria-label="Todos los rangos">${strip}</div><p class="muted" style="font-size:13px">Cada sesión guardada es un ladrillo. Los rangos nunca bajan.</p>`:''}</div>`;
 }
 function viewHist(){
   const now=Date.now(),wk=S.history.filter(h=>now-h.date<7*DAY);
@@ -272,10 +272,10 @@ function viewHist(){
   }).join('');
   return `<h1>Historial</h1><p class="sub">${S.history.length} sesiones guardadas</p>
   <h2>Tu rango</h2>${rankCard()}
-  <h2>Series por músculo · últimos 7 días</h2>
-  <div class="card">${bars}<p class="muted" style="font-size:13px;margin-top:8px">Referencia para crecer: 10 series por músculo por semana. En verde si lo alcanzaste.</p></div>
+  ${S.history.length?`<h2>Series por músculo · últimos 7 días</h2>
+  <div class="card">${bars}<p class="muted" style="font-size:13px;margin-top:8px">Meta: 10 series por músculo por semana. En verde si la alcanzaste.</p></div>
   <h2>Sesiones</h2>
-  <div class="card">${list||'<p class="muted">Todavía no guardaste ninguna sesión. Cuando termines la primera aparece acá.</p>'}</div>`;
+  <div class="card">${list}</div>`:'<p class="muted" style="margin-top:16px">Tu primera sesión aparece acá.</p>'}`;
 }
 
 function viewGym(){

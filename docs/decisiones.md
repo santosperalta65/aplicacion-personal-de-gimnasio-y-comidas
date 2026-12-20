@@ -95,3 +95,8 @@ Cada entrada dice qué se decidió, por qué y qué se descartó.
 ## 20. Editar el perfil sin rehacer la encuesta; Mi gym reordenado
 **Decisión:** en Mi plan cada fila del perfil se toca y abre una hoja para cambiar solo ese dato (objetivo, nivel, frecuencia, días, tiempo, prioridad, molestias, cardio). No se puede dejar menos días habituales que el mínimo. Cambiar la frecuencia reinicia la rotación y cambiar el tiempo reinicia el de hoy. En Mi gym el orden pasa a ser equipamiento, vista de la sesión, gimnasios y respaldo, y el selector de gimnasios queda plegado ("Tengo más de un gym") mientras haya uno solo.
 **Por qué:** cambiar un dato obligaba a repetir los 9 pasos, y Mi gym empezaba por lo menos importante (selector, nombre y "Nuevo gym", con "Mi gym" repetido tres veces).
+
+## 21. Primera semana suave y estados vacíos más chicos
+**Decisión:** en la primera semana de un plan nuevo (o si todavía no hay historial) el coach no pasa a "Hoy toca sí o sí" por el mínimo y lo dice en los motivos ("Es tu primera semana: sin presión por el mínimo"). Desde la semana siguiente rige la regla de siempre. En Historial, sin sesiones no se muestran las barras ni la lista: solo el rango y "Tu primera sesión aparece acá". La tira de los 6 rangos y "¿Por qué este plan?" quedan plegados detrás de un toque.
+**Por qué:** quien abría la app por primera vez un sábado recibía "sí o sí" con 0 sesiones, cuando todavía no tuvo oportunidad de empezar. Y las pantallas vacías ocupaban todo el alto con ceros y pájaros grises.
+**Cuidado:** `S.planAt` se guarda al terminar la encuesta. Para datos anteriores sin `planAt`, la regla de "primera semana" solo aplica si no hay historial.

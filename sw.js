@@ -1,6 +1,6 @@
 /* Service worker de Hornero Gym.
    Subir VERSION cada vez que cambie index.html, el manifest o los íconos. */
-const VERSION = 'v14';
+const VERSION = 'v15';
 const APP_CACHE = 'app-' + VERSION;
 const FONT_CACHE = 'fonts-v1';
 const APP_FILES = [

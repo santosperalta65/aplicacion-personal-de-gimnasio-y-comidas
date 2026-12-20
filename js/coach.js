@@ -39,14 +39,17 @@ function recommend(){
   const best=cand[0];
   const needMin=Math.max(0,G.min-c.week.length),needIdeal=Math.max(0,G.ideal-c.week.length);
   const availToday=G.avail.includes(c.d0);
+  /* Primera semana de un plan nuevo (o sin historial): no se exige el mínimo, porque quedan pocos días y todavía no hubo chance de empezar. */
+  const fresh=!c.H.length||(S.planAt&&S.planAt>=c.ws);
   let state='go';
   if(c.doneToday)state='done';
-  else if(needMin>0&&c.daysLeft<=needMin)state='must';
+  else if(needMin>0&&c.daysLeft<=needMin&&!fresh)state='must';
   else if(c.week.length>=G.ideal)state='weekdone';
   else if(!availToday&&c.week.length>=G.min)state='rest';
   else if(best.rec<0)state='rest';
   const why=[];
   why.push('Llevás '+c.week.length+' de '+G.ideal+' sesiones esta semana (tu mínimo es '+G.min+').');
+  if(fresh&&needMin>0&&state==='go')why.push('Es tu primera semana: sin presión por el mínimo, arrancá cuando puedas.');
   if(state==='must')why.push('Quedan '+c.daysLeft+(c.daysLeft===1?' día':' días')+' contando hoy y te faltan '+needMin+' para tu mínimo.');
   if(state==='rest'&&!availToday&&c.week.length>=G.min)why.push('Ya cumpliste tu mínimo y hoy no es uno de tus días habituales.');
   if(state==='rest'&&best.rec<0)why.push('Los músculos de la próxima sesión se entrenaron hace menos de 48 h.');
