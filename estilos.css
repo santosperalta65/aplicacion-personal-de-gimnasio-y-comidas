@@ -168,3 +168,5 @@ details summary{cursor:pointer;font-weight:600;display:flex;justify-content:spac
 /* Barra inferior: en pantallas anchas se alinea con la columna y el foco queda adentro de la pestaña. */
 .nav button:focus-visible{outline-offset:-4px;outline-width:2px}
 @media (min-width:600px){.nav{border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0}}
+.kvb{width:100%;background:none;border:0;border-top:1px solid var(--line);font:inherit;color:inherit;text-align:left;min-height:48px;align-items:center;cursor:pointer}
+.kvb:first-child{border-top:0}
