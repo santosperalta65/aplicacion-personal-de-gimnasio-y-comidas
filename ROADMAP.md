@@ -58,7 +58,7 @@ Decisiones 15 y 16 en `docs/decisiones.md`. Un pull request chico por tema:
 ### Revisión de UX (19/12): pendientes por orden
 1. Hecho: tras la encuesta se abre Hoy.
 2. Hecho: botones secundarios a 44 px y barra inferior y foco en pantallas anchas.
-3. Peso inicial sugerido en la primera serie; sesión con menos botones.
+3. Hecho: peso inicial sugerido en la primera serie; sesión con menos botones (decisión 19).
 4. Editar el perfil sin rehacer toda la encuesta; Mi gym con equipamiento y respaldo primero.
 5. Primera semana más suave; estados vacíos más chicos (Historial); Mi plan y Mi gym con roles claros.
 6. Motivo para volver: aviso de récord personal y progreso por serie, no solo por sesión.
