@@ -82,3 +82,7 @@ Cada entrada dice qué se decidió, por qué y qué se descartó.
 **Decisión:** cada pantalla muestra lo que decide y deja lo demás plegado detrás de un toque. En Hoy: Horni, el título, "≈ X min · N ejercicios" y "Empezar sesión". Los motivos van en "¿Por qué?", ganas, tiempo y sesión en "Ajustar", la lista en "Ver ejercicios" y solo se ve una nota del coach (el resto, en "Más del coach").
 **Por qué:** Hoy tenía unos 9 bloques de texto antes del botón y la gente se pierde. Los motivos no se borran porque explicar cada recomendación es parte de lo distinto de la app.
 **Cómo:** el estado de lo plegado vive en `hoyOpen` (`js/pantallas.js`) y no en `<details>`, porque la app vuelve a dibujar la pantalla en cada acción y un `<details>` se cerraría. Se aplica pantalla por pantalla, en pull requests chicos.
+
+## 18. Después de la encuesta, directo a Hoy
+**Decisión:** al terminar la encuesta (o rehacerla) se abre **Hoy**, no Mi plan.
+**Por qué:** Mi plan era la pantalla con más texto de la app justo en el momento en que se espera ver qué hacer ahora. Surgió de la revisión de UX del 19/12 (ver ROADMAP, sección 8).
